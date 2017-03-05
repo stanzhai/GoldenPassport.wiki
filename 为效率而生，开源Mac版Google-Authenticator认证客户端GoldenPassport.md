@@ -23,5 +23,11 @@
 
 ## 技术调研
 
-由于看到GitHub上已经有个MacAuthenticator开源项目了，所以技术实现上应该没什么障碍。
+GitHub上已经有个MacAuthenticator开源项目了（基于OC的），所以技术实现上应该没什么障碍。
+
+语言方面，因为14年的时候参与过[《The Swift Programming Language》](https://github.com/stanzhai/the-swift-programming-language-in-chinese)翻译（现在已经成为苹果官方指定的中文版本了），但是还从来没用过Swift，所以决定采用Swift开发，就当学习了。
+
+otp协议方面，Google开源了其算法：[google-authenticator](https://github.com/google/google-authenticator)，刚好也有个iOS版本的，是基于OC的，不过给Swift调用没啥问题，所以核心协议的处理直接拿来用就可以了。
+
+如何将生成的Verification Code给其他应用调用？想来想去还是基于HTTP的调用起来比较简单，所以还需要实现一个内嵌的HTTP服务器，到[cocoapods](https://cocoapods.org/)上找了下，发现[Swifter](https://github.com/httpswift/swifter)比较适合。
 
