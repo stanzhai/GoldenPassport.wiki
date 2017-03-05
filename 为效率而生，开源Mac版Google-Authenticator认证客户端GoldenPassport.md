@@ -35,7 +35,7 @@ macOS上的Application我确实是第一次接触，不过在Windows平台上开
 
 ## 收获
 
-GoldenPassport是我开发的第一个macOS Application，对桌面应用的开发流程算是清楚了，搞个窗口类的应用已无大碍。
+GoldenPassport是我开发的第一个macOS Application，对桌面应用的开发流程算是清楚了，搞个窗口类的应用已无大碍。和Windows的桌面应用开发体验相比，感觉OSX的还是差了不少，这也跟自己不熟悉OSX有关吧。
 
 踩了不少Swift语法的坑，现在用的是Swift3，网上找的一些资料不一定是针对Swift3的代码，拿过来不一定用，Swift的这种兼容性问题还是挺让人讨厌的。Swift4也快要出来了，依然有兼容性问题。
 
@@ -43,3 +43,8 @@ GoldenPassport是我开发的第一个macOS Application，对桌面应用的开�
 
 熟悉了XCode的项目依赖管理工具：[cocoapods](https://cocoapods.org/)和[Swift Package Manager](https://swift.org/package-manager/)，对于子子孙孙无穷尽也的项目依赖，熟悉下项目依赖管理工具还是非常有必要的。在GoldenPassport项目因为Swift Package Manager不支持混合语言的项目依赖管理，所以就用了cocoapods来管理项目依赖了。
 
+GoldenPassport的核心功能是我利用周末整整2天多时间折腾出来的，有种参加黑马的感觉，逼着自己做自己不熟悉的东西，现学现做，看看短时间内到底能做成什么样，搞完那一刻成就感满满。
+
+## 结语
+
+引入Google Authenticator，导致效率变差的问题得以完美解决，这个项目算是告一段了。回过神，该继续研究大数据的东西去了 )逃...
