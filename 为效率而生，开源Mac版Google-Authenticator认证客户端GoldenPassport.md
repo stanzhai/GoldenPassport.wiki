@@ -39,7 +39,7 @@ GoldenPassport是我开发的第一个macOS Application，对桌面应用的开�
 
 踩了不少Swift语法的坑，现在用的是Swift3，网上找的一些资料不一定是针对Swift3的代码，拿过来不一定用，Swift的这种兼容性问题还是挺让人讨厌的。Swift4也快要出来了，依然有兼容性问题。
 
-由于对Cocoa框架不熟悉，不少NSXXX的API不知道咋用，多亏了GitHub，通过GitHub的代码搜索功能，可以找到很多别人项目里的示例代码，在结合Swift的语法，开发过程中碰到的一些功能性问题基本都能解决。
+由于对Cocoa框架不熟悉，不少NSXXX的API不知道咋用，另外NS的不少API在Swift下用法变掉了，多亏了GitHub，通过GitHub的代码搜索功能，可以找到很多别人项目里的示例代码，在结合Swift的语法，开发过程中碰到的一些功能性问题基本都能解决。
 
 熟悉了XCode的项目依赖管理工具：[cocoapods](https://cocoapods.org/)和[Swift Package Manager](https://swift.org/package-manager/)，对于子子孙孙无穷尽也的项目依赖，熟悉下项目依赖管理工具还是非常有必要的。在GoldenPassport项目因为Swift Package Manager不支持混合语言的项目依赖管理，所以就用了cocoapods来管理项目依赖了。
 
