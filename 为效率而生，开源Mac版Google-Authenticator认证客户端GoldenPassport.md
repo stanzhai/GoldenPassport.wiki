@@ -15,7 +15,7 @@
 没个顺手的工具，看来还得我亲手开发个了，于是简单了设计了下我需要的功能：
 
 1. 支持从二维码中直接识别Authentication Code，也就是otpauth协议中的那个secret
-2. 支持添加多个Authentication Code，也支持删除
+2. 支持Authentication Code管理，保存、添加、删除这些基本功能得有
 3. 能够非常方便的得到我想要的Verification Code
   - 不需要手抄验证码，点击自动复制
   - 支持全局快捷键直接填充验证码，不需要麻烦的点鼠标（我工作用触摸板，不用鼠标，比较依赖键盘）
