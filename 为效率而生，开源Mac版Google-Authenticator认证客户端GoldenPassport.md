@@ -31,3 +31,4 @@ otp协议方面，Google开源了其算法：[google-authenticator](https://gith
 
 如何将生成的Verification Code给其他应用调用？想来想去还是基于HTTP的调用起来比较简单，所以还需要实现一个内嵌的HTTP服务器，到[cocoapods](https://cocoapods.org/)上找了下，发现[Swifter](https://github.com/httpswift/swifter)比较适合。
 
+macOS上的Application我确实是第一次接触，不过在Windows平台上开发过不少桌面类的应用，这块边学边做感觉问题不大（实际做的时候发现各种踩坑），在网上找了些快速入门的资料，发现一个非常棒的资料推荐一下：[WeatherBar](http://footle.org/WeatherBar/)
