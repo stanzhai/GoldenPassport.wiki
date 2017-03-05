@@ -37,11 +37,21 @@ macOS上的Application我确实是第一次接触，不过在Windows平台上开
 
 [GoldenPassport](https://github.com/stanzhai/GoldenPassport)已经放到GitHub上了，项目主页有一个简单的使用说明，我这里就不介绍具体功能了，基本照着我的需求实现的。
 
+大部分的功能都在这个菜单里搞定了：
 ![](https://github.com/stanzhai/GoldenPassport/blob/master/screenshot/main.png)
 
+从二维码中识别OTP地址，没有二维码，自己手动输入也可以：
 ![](https://github.com/stanzhai/GoldenPassport/raw/master/screenshot/add-window.png)
 
+和Shell脚本集成，全靠这个HTTP接口啦：
 ![](https://github.com/stanzhai/GoldenPassport/blob/master/screenshot/restful-api.png)
+
+```
+# you can get the url from `http://localhost:17304/`
+code=$(curl 'http://localhost:17304/code/test@stanzhai.site')
+# ues the verification code
+echo $code
+```
 
 ## 技术点
 
