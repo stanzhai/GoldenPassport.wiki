@@ -77,6 +77,52 @@ httpPortConfigWindow.window?.center()
 NSApp.activate(ignoringOtherApps: true)
 ```
 
+#### 不同组件间消息交互
+
+Foundation库为我们提供了一个基于观察者模式的`NotificationCenter`，用起来相当方便。
+
+```Swift
+// 组件A监听消息
+let notificationCenter = NotificationCenter.default
+notificationCenter.addObserver(self,
+                               selector: #selector(verifyCodeAdded),
+                               name: NSNotification.Name(rawValue: "VerifyKeyAdded"),
+                               object: nil)
+// 组件B发送消息
+let notificationCenter = NotificationCenter.default
+notificationCenter.post(name: NSNotification.Name(rawValue: "VerifyKeyAdded"), object: nil)
+```
+
+#### 复制内容到剪贴板
+
+```Swift
+let pasteboard = NSPasteboard.general()
+pasteboard.clearContents()
+pasteboard.setString(codeInfo.value, forType: NSStringPboardType)
+```
+
+#### 调用系统打开窗口，只允许选择图片类型
+
+```Swift
+let openPanel = NSOpenPanel()
+openPanel.allowedFileTypes = NSImage.imageTypes()
+```
+
+#### 从文件中识别二维码
+
+网上大部分都是iOS扫二维码的示例，OSX下从文件中识别的方法，摸索了好一阵子才实现。
+
+```Swift
+let ciImage = CIImage(contentsOf: openPanel.url!)
+let detector = CIDetector(ofType: CIDetectorTypeQRCode, context: nil, options: [CIDetectorAccuracy: CIDetectorAccuracyLow])
+let results = detector?.features(in: ciImage!)
+if (results?.count)! > 0 {
+    let qrFeature = results?.last as! CIQRCodeFeature
+    let data = qrFeature.messageString   // 识别后的数据
+    ...
+}
+```
+
 ## 收获
 
 GoldenPassport是我开发的第一个macOS Application，对桌面应用的开发流程算是清楚了，搞个窗口类的应用已无大碍。和Windows的桌面应用开发体验相比，感觉OSX的还是差了不少，这也跟自己不熟悉OSX有关吧。
