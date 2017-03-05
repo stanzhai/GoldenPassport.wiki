@@ -41,6 +41,17 @@ macOS上的Application我确实是第一次接触，不过在Windows平台上开
 
 开发过程中，踩了很多坑，遇到不少难点（主要是可参考的资料少），我这里简单的梳理下，对源码感兴趣的同学，直接去GitHub上Fork吧。
 
+#### 基于Google的OTP库生成Verification Code
+
+```Swift
+let data = OTPAuthURL.base32Decode(otpData.secret)
+let gen = TOTPGenerator(secret: data,
+                        algorithm: TOTPGenerator.defaultAlgorithm(),
+                        digits: TOTPGenerator.defaultDigits(),
+                        period: TOTPGenerator.defaultPeriod())
+let code = gen?.generateOTP(for: Date())  // 这个code就是最终的结果啦
+```
+
 #### 状态栏图标不清晰的问题
 
 如果你的statusIcon是个18*18的png，参照网上的例子去弄的话，你会发现状态栏图标相当模糊，远不如系统自带的清晰，如果你用的png是个比较大的图片，你会发现状态栏中根本显示不下，解决这个问题的关键点是需要指定图片的大小。
