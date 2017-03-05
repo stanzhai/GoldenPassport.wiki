@@ -156,8 +156,8 @@ GoldenPassport的核心功能是我利用周末整整2天多时间折腾出来�
 
 ## 结语
 
-项目地址：[GoldenPassport](https://github.com/stanzhai/GoldenPassport)，欢迎Star。
+源码地址：[GoldenPassport](https://github.com/stanzhai/GoldenPassport)，欢迎Star。
 
-如果这个工具能帮助到其他人，那就再好不过了。
+编译好的工具可以到GitHub的[releases](https://github.com/stanzhai/GoldenPassport/releases)中下载，如果这个工具能帮助到其他人，那就再好不过了。
 
 引入Google Authenticator，导致效率变差的问题得以完美解决，我原来的自动化脚本也能正常使用了，这个项目算是告一段了。回过神，该继续研究大数据的东西去了 )逃...
