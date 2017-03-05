@@ -37,6 +37,12 @@ macOS上的Application我确实是第一次接触，不过在Windows平台上开
 
 [GoldenPassport](https://github.com/stanzhai/GoldenPassport)已经放到GitHub上了，项目主页有一个简单的使用说明，我这里就不介绍具体功能了，基本照着我的需求实现的。
 
+![](https://github.com/stanzhai/GoldenPassport/blob/master/screenshot/main.png)
+
+![](https://github.com/stanzhai/GoldenPassport/raw/master/screenshot/add-window.png)
+
+![](https://github.com/stanzhai/GoldenPassport/blob/master/screenshot/restful-api.png)
+
 ## 技术点
 
 开发过程中，踩了很多坑，遇到不少难点（主要是可参考的资料少），我这里简单的梳理下，对源码感兴趣的同学，直接去GitHub上Fork吧。
