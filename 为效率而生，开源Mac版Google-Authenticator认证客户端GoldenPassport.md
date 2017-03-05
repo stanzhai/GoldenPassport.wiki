@@ -37,7 +37,7 @@ macOS上的Application我确实是第一次接触，不过在Windows平台上开
 
 [GoldenPassport](https://github.com/stanzhai/GoldenPassport)已经放到GitHub上了，项目主页有一个简单的使用说明，我这里就不介绍具体功能了，基本照着我的需求实现的。
 
-大部分的功能都在这个菜单里搞定了：
+几乎所有功能都在这个菜单里搞定了：
 ![](https://github.com/stanzhai/GoldenPassport/blob/master/screenshot/main.png)
 
 从二维码中识别OTP地址，没有二维码，自己手动输入也可以：
