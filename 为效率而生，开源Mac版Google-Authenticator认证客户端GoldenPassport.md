@@ -33,6 +33,50 @@ otp协议方面，Google开源了其算法：[google-authenticator](https://gith
 
 macOS上的Application我确实是第一次接触，不过在Windows平台上开发过不少桌面类的应用，这块边学边做感觉问题不大（实际做的时候发现各种踩坑），在网上找了些快速入门的资料，发现一个非常棒的资料推荐一下：[WeatherBar](http://footle.org/WeatherBar/)
 
+## 最终成果
+
+[GoldenPassport](https://github.com/stanzhai/GoldenPassport)已经放到GitHub上了，项目主页有一个简单的使用说明，我这里就不介绍具体功能了，基本照着我的需求实现的。
+
+## 技术点
+
+开发过程中，踩了很多坑，遇到不少难点（主要是可参考的资料少），我这里简单的梳理下，对源码感兴趣的同学，直接去GitHub上Fork吧。
+
+#### 状态栏图标不清晰的问题
+
+如果你的statusIcon是个18*18的png，参照网上的例子去弄的话，你会发现状态栏图标相当模糊，远不如系统自带的清晰，如果你用的png是个比较大的图片，你会发现状态栏中根本显示不下，解决这个问题的关键点是需要指定图片的大小。
+
+```Swift
+statusIcon = NSImage(named: "statusIcon")  // 48 * 48的大小就可以了
+statusIcon.size = NSMakeSize(20, 20)  // 这是保证高清又能正常显示的关键
+```
+
+#### 给状态栏按钮绑定事件
+
+获取到系统状态栏按钮对象后，我需要绑定下点击事件，来显示菜单，折腾了许久才搞定，主要卡在action这个地方，网上关于这方面的资料是相当少，在Swift3中，我们创建一个Selector的正确姿势是`#selector(方法名)`同时必须指定`statusItem.target = self`才行。
+
+```Swift
+statusItem = NSStatusBar.system().statusItem(withLength: NSSquareStatusItemLength)
+statusItem.target = self
+statusItem.action = #selector(openMenu)
+```
+
+#### 绑定全局快捷键
+
+```Swift
+let opts = NSDictionary(object: kCFBooleanTrue, forKey: kAXTrustedCheckOptionPrompt.takeUnretainedValue() as NSString) as CFDictionary
+guard AXIsProcessTrustedWithOptions(opts) == true else { return }
+monitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown, handler: self.handleKeydownEvent)
+```
+
+#### 窗口默认居中显示
+
+```Swift
+httpPortConfigWindow.showWindow(nil)
+httpPortConfigWindow.window?.makeKeyAndOrderFront(nil)
+httpPortConfigWindow.window?.center()
+NSApp.activate(ignoringOtherApps: true)
+```
+
 ## 收获
 
 GoldenPassport是我开发的第一个macOS Application，对桌面应用的开发流程算是清楚了，搞个窗口类的应用已无大碍。和Windows的桌面应用开发体验相比，感觉OSX的还是差了不少，这也跟自己不熟悉OSX有关吧。
@@ -41,7 +85,7 @@ GoldenPassport是我开发的第一个macOS Application，对桌面应用的开�
 
 由于对Cocoa框架不熟悉，不少NSXXX的API不知道咋用，另外NS的不少API在Swift下用法变掉了，多亏了GitHub，通过GitHub的代码搜索功能，可以找到很多别人项目里的示例代码，在结合Swift的语法，开发过程中碰到的一些功能性问题基本都能解决。
 
-熟悉了XCode的项目依赖管理工具：[cocoapods](https://cocoapods.org/)和[Swift Package Manager](https://swift.org/package-manager/)，对于子子孙孙无穷尽也的项目依赖，熟悉下项目依赖管理工具还是非常有必要的。在GoldenPassport项目因为Swift Package Manager不支持混合语言的项目依赖管理，所以就用了cocoapods来管理项目依赖了。
+熟悉了Xcode的项目依赖管理工具：[cocoapods](https://cocoapods.org/)和[Swift Package Manager](https://swift.org/package-manager/)，对于子子孙孙无穷尽也的项目依赖，熟悉下项目依赖管理工具还是非常有必要的。在GoldenPassport项目因为Swift Package Manager不支持混合语言的项目依赖管理，所以就用了cocoapods来管理项目依赖了。
 
 GoldenPassport的核心功能是我利用周末整整2天多时间折腾出来的，有种参加黑马的感觉，逼着自己做自己不熟悉的东西，现学现做，看看短时间内到底能做成什么样，搞完那一刻成就感满满。
 
