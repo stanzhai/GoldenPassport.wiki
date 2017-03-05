@@ -79,6 +79,8 @@ statusItem.action = #selector(openMenu)
 
 #### 绑定全局快捷键
 
+这方面的资料真的好少~
+
 ```Swift
 let opts = NSDictionary(object: kCFBooleanTrue, forKey: kAXTrustedCheckOptionPrompt.takeUnretainedValue() as NSString) as CFDictionary
 guard AXIsProcessTrustedWithOptions(opts) == true else { return }
