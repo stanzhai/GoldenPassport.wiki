@@ -12,4 +12,12 @@
 
 目前Google官方的客户端只有Android和iOS的，于是开始找找看有没有针对PC，发现有个针对Windows系统的WinAuth支持Google Authenticator，我无论工作、在家基本都用Mac，所以这个WinAuth我是没法用了，后来在GitHub上找到一个MacAuthenticator的工具，下载下来试用了一下基本能用，至少Mac端可以得到Verification Code不需要依赖手机了，但是依然解决不了效率问题，而且那个工具居然没法退出...
 
-没个顺手的工具，看来还得我亲手开发个了。
+没个顺手的工具，看来还得我亲手开发个了，于是简单了设计了下我需要的功能：
+
+1. 支持从二维码中直接识别Authentication Code，也就是otpauth协议中的那个secret
+2. 支持添加多个Authentication Code，也支持删除
+3. 能够非常方便的得到我想要的Verification Code
+  - 不需要手抄验证码，点击自动复制
+  - 支持全局快捷键直接填充验证码，不需要麻烦的点鼠标
+  - 支持在shell脚本中获取验证码（只有这样，才能让我以前写的自动化工具正常工作）
+
